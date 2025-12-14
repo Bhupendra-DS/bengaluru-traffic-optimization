@@ -1,0 +1,39 @@
+===========================================
+HOW TO SET UP YOUR .env FILE
+===========================================
+
+1. Create a file named ".env" in the project root:
+   Location: d:\bangalore_traffic_demo\.env
+
+2. Add this line (NO QUOTES needed):
+   GOOGLE_MAPS_API_KEY=AIzaSyYourActualKeyHere
+
+3. Example:
+   ✅ CORRECT: GOOGLE_MAPS_API_KEY=AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz
+   ❌ WRONG:   GOOGLE_MAPS_API_KEY="AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz"
+   ❌ WRONG:   GOOGLE_MAPS_API_KEY='AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz'
+
+4. Make sure:
+   - No spaces around the = sign
+   - No quotes around the key
+   - No extra spaces at the end
+   - The key starts with "AIzaSy"
+
+5. After creating/editing .env, restart your backend server
+
+===========================================
+POWERShell COMMANDS:
+===========================================
+
+# Create .env file
+echo "GOOGLE_MAPS_API_KEY=your_key_here" > .env
+
+# Edit .env file
+notepad .env
+
+# Check if .env exists
+Test-Path .env
+
+===========================================
+
+
