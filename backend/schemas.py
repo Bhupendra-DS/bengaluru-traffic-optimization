@@ -17,3 +17,5 @@ class TrafficResponse(BaseModel):
     recommended_departure_time: str
     confidence_score: int  # Prediction confidence (0-100)
     explanation_factors: List[str]  # Explainable AI factors
+    late_risk_percent: int
+    late_risk_level: str

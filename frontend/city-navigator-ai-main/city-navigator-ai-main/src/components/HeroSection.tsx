@@ -6,9 +6,10 @@ import { ArrowDown, Sparkles } from "lucide-react";
 
 interface HeroSectionProps {
   onPlanCommute: () => void;
+  onLearnMore: () => void;
 }
 
-const HeroSection = ({ onPlanCommute }: HeroSectionProps) => {
+const HeroSection = ({ onPlanCommute, onLearnMore }: HeroSectionProps) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient">
       <FloatingParticles />
@@ -69,7 +70,7 @@ const HeroSection = ({ onPlanCommute }: HeroSectionProps) => {
                 Plan My Commute
                 <ArrowDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
               </Button>
-              <Button variant="glass" size="xl">
+              <Button variant="glass" size="xl" onClick={onLearnMore}>
                 Learn More
               </Button>
             </motion.div>

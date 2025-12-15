@@ -24,6 +24,8 @@ interface PredictionData {
   delay: number;
   recommendedDeparture: string;
   congestionLevel: "Low" | "Moderate" | "High";
+  lateRiskPercent: number;
+  lateRiskLevel: "Low" | "Medium" | "High";
   confidenceScore: number;  // Prediction confidence (0-100)
   explanationFactors: string[];  // Explainable AI factors
   weather: string;
@@ -57,6 +59,15 @@ const PredictionResults = ({ data, isVisible }: PredictionResultsProps) => {
       case "Moderate": return "bg-yellow-400/20 border-yellow-400/30";
       case "High": return "bg-accent/20 border-accent/30";
       default: return "bg-primary/20 border-primary/30";
+    }
+  };
+
+  const getLateRiskColor = (level: "Low" | "Medium" | "High") => {
+    switch (level) {
+      case "Low": return "text-green-400";
+      case "Medium": return "text-amber-400";
+      case "High": return "text-red-400";
+      default: return "text-primary";
     }
   };
 
@@ -101,6 +112,14 @@ const PredictionResults = ({ data, isVisible }: PredictionResultsProps) => {
       value: `${data.confidenceScore}`,
       unit: "%",
       customColor: data.confidenceScore >= 80 ? "text-green-400" : data.confidenceScore >= 70 ? "text-yellow-400" : "text-orange-400",
+    },
+    {
+      icon: AlertTriangle,
+      label: "Late Arrival Risk",
+      value: `${data.lateRiskPercent}`,
+      unit: `% • ${data.lateRiskLevel} Risk`,
+      customColor: getLateRiskColor(data.lateRiskLevel),
+      isWarning: data.lateRiskLevel === "High"
     },
   ];
 

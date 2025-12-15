@@ -418,6 +418,30 @@ def predict(request: TrafficRequest):
         # If no factors found, add a default
         if not explanation_factors:
             explanation_factors.append("Normal traffic conditions expected")
+
+        # NEW FEATURE: Late Arrival Risk (deterministic)
+        # Base risk from congestion
+        if congestion_level == "Low":
+            late_risk_percent = 10
+        elif congestion_level == "Moderate":
+            late_risk_percent = 25
+        else:
+            late_risk_percent = 45
+
+        # Adjustments
+        if delay > 10:
+            late_risk_percent += 15
+        if tti > 1.4:
+            late_risk_percent += 10
+
+        late_risk_percent = min(90, late_risk_percent)
+
+        if late_risk_percent <= 20:
+            late_risk_level = "Low"
+        elif late_risk_percent <= 40:
+            late_risk_level = "Medium"
+        else:
+            late_risk_level = "High"
         
         print(f"\n[FINAL RESULTS]")
         print(f"   Base time: {base_travel_time:.2f} min")
@@ -427,6 +451,7 @@ def predict(request: TrafficRequest):
         print(f"   Congestion level: {congestion_level}")
         print(f"   Confidence score: {confidence_score}%")
         print(f"   Explanation factors: {len(explanation_factors)} factors")
+        print(f"   Late arrival risk: {late_risk_percent}% ({late_risk_level})")
 
         # Calculate recommended departure time based on class time
         # Formula: leave_time = class_time - (travel_time + 5 min buffer + 10 min delay buffer)
@@ -513,7 +538,9 @@ def predict(request: TrafficRequest):
             delay_minutes=round(delay, 2),
             recommended_departure_time=recommended_departure_time,
             confidence_score=confidence_score,
-            explanation_factors=explanation_factors
+            explanation_factors=explanation_factors,
+            late_risk_percent=late_risk_percent,
+            late_risk_level=late_risk_level
         )
 
     except Exception as e:
